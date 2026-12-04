@@ -1,7 +1,7 @@
 import { getReviews } from "@/lib/reviews";
 import { ReviewCard } from "@/components/review-card";
-
 import type { Metadata } from "next";
+
 export const metadata: Metadata = { title: "記事一覧" };
 
 export default async function ReviewsPage() {
