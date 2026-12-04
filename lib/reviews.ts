@@ -74,3 +74,22 @@ export async function getGenre(id: string) {
     return null;
   }
 }
+
+// 1ページあたりの記事数
+export const PER_PAGE = 10;
+
+// 指定したページの記事と、総ページ数を取得する
+export async function getReviewsPage(page: number) {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("reviews");
+
+  const { contents, totalCount } = await client.getList<Review>({
+    endpoint: "reviews",
+    queries: { limit: PER_PAGE, offset: (page - 1) * PER_PAGE, orders: "-publishedAt" },
+  });
+  return {
+    reviews: contents,
+    totalPages: Math.max(1, Math.ceil(totalCount / PER_PAGE)),
+  };
+}
