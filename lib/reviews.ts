@@ -93,3 +93,15 @@ export async function getReviewsPage(page: number) {
     totalPages: Math.max(1, Math.ceil(totalCount / PER_PAGE)),
   };
 }
+
+// サイトマップ用: 全記事のIDと最終更新日時
+export async function getAllReviewsForSitemap() {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("reviews");
+
+  return client.getAllContents<Review>({
+    endpoint: "reviews",
+    queries: { fields: "id,revisedAt" },
+  });
+}
