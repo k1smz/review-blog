@@ -30,9 +30,9 @@ export default async function ReviewPage({ params }: PageProps<"/reviews/[id]">)
   if (!review) notFound();
 
   return (
-    <article>
-      <h1>{review.title}</h1>
-      <div dangerouslySetInnerHTML={{ __html: review.body }} />
+    <article className="mx-auto max-w-2xl px-4 py-10">
+      <h1 className="mb-8 text-3xl font-bold">{review.title}</h1>
+      <div className="prose dark:prose-invert" dangerouslySetInnerHTML={{ __html: review.body }} />
     </article>
   );
 }
