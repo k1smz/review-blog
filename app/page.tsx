@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { getReviews } from "@/lib/reviews";
+import { ReviewCard } from "@/components/review-card";
 
 export default async function Home() {
   const reviews = await getReviews();
@@ -10,10 +10,7 @@ export default async function Home() {
       <ul className="space-y-4">
         {reviews.slice(0, 5).map((review) => (
           <li key={review.id}>
-            <Link href={`/reviews/${review.id}`} className="block rounded-lg border border-foreground/10 p-4 hover:bg-foreground/5">
-              <span className="text-xs text-foreground/60">{review.genre.name}</span>
-              <span className="mt-1 block font-semibold">{review.title}</span>
-            </Link>
+            <ReviewCard review={review} />
           </li>
         ))}
       </ul>
