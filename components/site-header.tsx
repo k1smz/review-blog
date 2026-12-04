@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   return (
@@ -7,10 +8,11 @@ export function SiteHeader() {
         <Link href="/" className="text-lg font-bold">
           レビューブログ
         </Link>
-        <nav>
+        <nav className="flex items-center gap-4">
           <Link href="/reviews" className="text-sm hover:underline">
             記事一覧
           </Link>
+          <ThemeToggle />
         </nav>
       </div>
     </header>
