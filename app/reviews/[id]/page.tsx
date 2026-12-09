@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getAllReviewIds, getReview } from "@/lib/reviews";
-import { WorkInfo } from "@/components/work-info";
+import { ReviewArticle } from "@/components/review-article";
 import { SITE_NAME } from "@/lib/site";
 import { buildReviewJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/json-ld";
@@ -52,9 +52,7 @@ export default async function ReviewPage({ params }: PageProps<"/reviews/[id]">)
   return (
     <article className="mx-auto max-w-2xl px-4 py-10">
       <JsonLd data={buildReviewJsonLd(review)} />
-      <h1 className="mb-8 text-display font-bold">{review.title}</h1>
-      <WorkInfo review={review} />
-      <div className="prose dark:prose-invert" dangerouslySetInnerHTML={{ __html: review.body }} />
+      <ReviewArticle review={review} />
     </article>
   );
 }
