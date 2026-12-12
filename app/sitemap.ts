@@ -9,10 +9,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getReviewsPage(1),
   ]);
 
-  const staticPages = [
-    { url: SITE_URL },
-    { url: `${SITE_URL}/reviews` },
-  ];
+const staticPages = [
+  { url: SITE_URL },
+  { url: `${SITE_URL}/reviews` },
+  { url: `${SITE_URL}/about` },
+];
 
   const archivePages = Array.from({ length: totalPages - 1 }, (_, i) => ({
     url: `${SITE_URL}/reviews/page/${i + 2}`,

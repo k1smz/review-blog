@@ -21,6 +21,9 @@ export async function SiteHeader() {
             記事一覧
           </Link>
           <ThemeToggle />
+          <Link href="/about" className="hover:underline">
+            About
+          </Link>
         </nav>
       </div>
     </header>
