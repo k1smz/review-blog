@@ -1,5 +1,5 @@
 import type { Review } from "@/lib/microcms";
-import { ReviewCard } from "@/components/review-card";
+import { ReviewGrid } from "@/components/review-grid";
 import { Pagination } from "@/components/pagination";
 
 type Props = {
@@ -10,15 +10,9 @@ type Props = {
 
 export function ReviewArchive({ reviews, currentPage, totalPages }: Props) {
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="mb-6 text-2xl font-bold">記事一覧</h1>
-      <ul className="space-y-4">
-        {reviews.map((review) => (
-          <li key={review.id}>
-            <ReviewCard review={review} />
-          </li>
-        ))}
-      </ul>
+      <ReviewGrid reviews={reviews} />
       <Pagination currentPage={currentPage} totalPages={totalPages} />
     </div>
   );

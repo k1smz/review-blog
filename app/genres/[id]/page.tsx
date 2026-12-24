@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getGenre, getGenres, getReviewsByGenre } from "@/lib/reviews";
-import { ReviewCard } from "@/components/review-card";
+import { ReviewGrid } from "@/components/review-grid";
 
 export async function generateStaticParams() {
   const genres = await getGenres();
@@ -23,19 +23,9 @@ export default async function GenrePage({ params }: PageProps<"/genres/[id]">) {
   const reviews = await getReviewsByGenre(id);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10">
+    <div className="mx-auto max-w-5xl px-4 py-10">
       <h1 className="mb-6 text-2xl font-bold">{genre.name}のレビュー</h1>
-      {reviews.length > 0 ? (
-        <ul className="space-y-4">
-          {reviews.map((review) => (
-            <li key={review.id}>
-              <ReviewCard review={review} />
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-foreground/60">まだ記事がありません。</p>
-      )}
+      {reviews.length > 0 ? <ReviewGrid reviews={reviews} /> : <p className="text-foreground/60">まだ記事がありません。</p>}
     </div>
   );
 }

@@ -47,6 +47,9 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+  --color-game: var(--game);
+  --color-movie: var(--movie);
+  --color-music: var(--music);
 }
 
 @theme {
@@ -55,7 +58,7 @@
 }
 
 :root {
-  --background: oklch(1 0 0);
+  --background: oklch(0.95 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -161,4 +164,8 @@
     animation-duration: 0s !important;
     animation-delay: 0s !important;
   }
+}
+
+@utility heading-ja {
+  word-break: auto-phrase;
 }
