@@ -4,9 +4,6 @@ import { notFound } from "next/navigation";
 import { client, type Review } from "@/lib/microcms";
 import { ReviewArticle } from "@/components/review-article";
 
-// ページ全体がURLごとに変わるので、中身がそろってから切り替える
-export const instant = false;
-
 export const metadata: Metadata = {
   title: "プレビュー",
   robots: { index: false },

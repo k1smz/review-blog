@@ -92,6 +92,9 @@
   --sidebar-accent-foreground: oklch(0.205 0 0);
   --sidebar-border: oklch(0.922 0 0);
   --sidebar-ring: oklch(0.708 0 0);
+  --game: oklch(0.5 0.14 258);
+  --movie: oklch(0.5 0.14 28);
+  --music: oklch(0.5 0.14 150);
 }
 
 .dark {
@@ -143,6 +146,10 @@
 }
 
 /* カードの色とドット絵 → 記事の上部のアニメーション */
+::view-transition-group(.cover) {
+  z-index: 1;
+}
+
 ::view-transition-old(.cover),
 ::view-transition-new(.cover) {
   height: 100%;

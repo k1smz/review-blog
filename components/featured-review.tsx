@@ -9,14 +9,14 @@ type Props = {
 
 export function FeaturedReview({ review }: Props) {
   return (
-    <Link href={`/reviews/${review.id}`} className="group grid border border-foreground/15 bg-card sm:grid-cols-[2fr_3fr]">
-      <GenreCover review={review} className="h-56 sm:h-full sm:min-h-96" iconClassName="size-32 sm:size-48" />
-      <span className="flex flex-col justify-center p-6 sm:p-10">
+    <Link href={`/reviews/${review.id}`} className="group block border border-foreground/15 bg-card">
+      <GenreCover review={review} className="aspect-5/2" iconClassName="size-16 sm:size-48" />
+      <span className="mx-auto block max-w-2xl px-5 py-8 sm:py-12">
         <span className="heading-ja block text-display font-bold group-hover:underline">{review.title}</span>
         <span className="mt-3 block text-sm text-foreground/65">
           {review.genre.name}、{formatDate(review.publishedAt ?? review.createdAt)}
         </span>
-        <span className="mt-6 line-clamp-4 max-w-prose leading-loose">{toPlainText(review.body)}</span>
+        <span className="mt-6 line-clamp-3 leading-loose">{toPlainText(review.body)}</span>
       </span>
     </Link>
   );

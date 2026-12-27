@@ -5,6 +5,7 @@ import { ReviewArticle } from "@/components/review-article";
 import { SITE_NAME } from "@/lib/site";
 import { buildReviewJsonLd } from "@/lib/structured-data";
 import { JsonLd } from "@/components/json-ld";
+import { ViewTransition } from "react";
 
 // ページ全体がURLごとに変わるので、中身がそろってから切り替える
 export const instant = false;
@@ -53,9 +54,11 @@ export default async function ReviewPage({ params }: PageProps<"/reviews/[id]">)
   if (!review) notFound();
 
   return (
-    <article className="mx-auto max-w-5xl px-4 py-8">
-      <JsonLd data={buildReviewJsonLd(review)} />
-      <ReviewArticle review={review} />
-    </article>
+    <ViewTransition>
+      <article className="mx-auto max-w-5xl px-4 py-8">
+        <JsonLd data={buildReviewJsonLd(review)} />
+        <ReviewArticle review={review} />
+      </article>
+    </ViewTransition>
   );
 }
