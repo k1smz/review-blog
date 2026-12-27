@@ -3,6 +3,9 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { getReviewsPage } from "@/lib/reviews";
 import { ReviewArchive } from "@/components/review-archive";
 
+// ページ全体がURLごとに変わるので、中身がそろってから切り替える
+export const instant = false;
+
 export async function generateStaticParams() {
   const { totalPages } = await getReviewsPage(1);
   const pages = Array.from({ length: totalPages - 1 }, (_, i) => ({ page: String(i + 2) }));

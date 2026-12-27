@@ -21,4 +21,5 @@ export type Review = {
   genre: Genre;
   details?: string;
   icon?: string[];
+  workUrl?: string;
 } & MicroCMSListContent;
